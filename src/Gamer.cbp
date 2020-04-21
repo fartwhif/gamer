@@ -31,23 +31,24 @@
 		</Build>
 		<Compiler>
 			<Add option="-w" />
-			<Add option="-Wall" />
 			<Add option="-std=c++11" />
 			<Add option="-fPIC" />
 			<Add option="-m64" />
 			<Add option="-fexceptions" />
-			<Add option="-lssl" />
-			<Add option="-lcrypto" />
 			<Add option="-lpthread" />
-			<Add option="-lz" />
 			<Add option="-lresolv" />
+			<Add option="-lcrypto" />
+			<Add option="-lssl" />
+			<Add option="-lz" />
 			<Add option="-fpermissive" />
 			<Add directory="/usr/include/mysql-cppconn-8/" />
 			<Add directory="/usr/include/openssl" />
 		</Compiler>
 		<Linker>
 			<Add option="-m64" />
+			<Add option="-Wl,--whole-archive -lpthread -Wl,--no-whole-archive" />
 			<Add library="/usr/lib64/libresolv.so" />
+			<Add library="/usr/lib64/libcrypto.so" />
 			<Add library="/usr/lib64/libssl.so" />
 			<Add library="/usr/lib64/libmysqlcppconn8-static.a" />
 		</Linker>
@@ -59,7 +60,7 @@
 		<Unit filename="GameCommon.cpp" />
 		<Unit filename="GameCommon.h" />
 		<Unit filename="main.cpp" />
-		<Unit filename="snake.cpp" />
+		<Unit filename="wiggler.cpp" />
 		<Extensions>
 			<code_completion />
 			<debugger />
