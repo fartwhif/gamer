@@ -5,7 +5,7 @@
 #include "BodySegment.h"
 #include "FoodParticle.h"
 #include "GameCommon.h"
-using namespace std;
+
 
 bool sound = false;
 bool drawFood = false;

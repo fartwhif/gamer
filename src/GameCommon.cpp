@@ -1,8 +1,5 @@
 #include "GameCommon.h"
 
-using namespace std;
-using namespace mysqlx::abi2::r0;
-
 extern "C"
 {
     bool GameCommon::GetDatabaseSession(Session **session, Schema **db, std::string *error)
@@ -33,7 +30,6 @@ extern "C"
     void GameCommon::GetHighScores(const char* game)
     {
         std::string finalError = "";
-        using namespace mysqlx::abi2::r0;
         try
         {
             Session sess("mysqlx://gamer:FhHzHDxuhwikeEtBeQ0g@192.168.1.10:33160/gamer?ssl-mode=disabled");
@@ -57,12 +53,10 @@ extern "C"
         }
         catch (const runtime_error& err)
         {
-            using namespace std;
             finalError = err.what();
         }
         catch (const mysqlx::Error &err)
         {
-            using namespace std;
             finalError = err.what();
         }
         catch (...)

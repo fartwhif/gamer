@@ -1,12 +1,13 @@
 #ifndef COMMON_H
 #define COMMON_H
 
-#include <time.h>
+#include <cstdlib>
+#include <iostream>
 #include <unistd.h>
+#include <time.h>
 #include <stdarg.h>
 #include <sstream>
 #include <string>
-#include <iostream>
 #include <mysqlx/xdevapi.h>
 #include <netinet/in.h>
 #include <resolv.h>

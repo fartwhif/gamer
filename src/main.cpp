@@ -1,10 +1,4 @@
-#include <cstdlib>
-#include <iostream>
-#include <unistd.h>
 #include "GameCommon.h"
-
-using namespace std;
-using namespace mysqlx::abi2::r0;
 
 Session* dbSession;
 Schema* dbSchema;

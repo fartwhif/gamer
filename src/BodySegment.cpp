@@ -1,8 +1,6 @@
 #include <iostream>
 #include "BodySegment.h"
 
-using namespace std;
-
 /* Given a reference (pointer to pointer) to the head of a list
 and an int, inserts a new node on the front of the list. */
 void BodySegment::push(struct BodySegment** head_ref, int X, int Y)
