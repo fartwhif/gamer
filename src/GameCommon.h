@@ -1,7 +1,7 @@
 #ifndef COMMON_H
 #define COMMON_H
 
-#include <cstdlib>
+//#include <cstdlib>
 #include <iostream>
 #include <unistd.h>
 #include <time.h>
@@ -11,6 +11,10 @@
 #include <mysqlx/xdevapi.h>
 #include <netinet/in.h>
 #include <resolv.h>
+#include <ncurses.h>
+
+#include <ncurses.h>
+#include <unistd.h>
 
 
 #ifdef WINDOWS

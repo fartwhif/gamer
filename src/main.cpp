@@ -19,10 +19,36 @@ void initDb()
     }
 }
 
+void InitScreen(){
+    std::string initScrError = "";
+    try
+    {
+        initscr();
+        cbreak();
+        noecho();
+        clear();
+    }
+    catch (const runtime_error& err)
+    {
+        initScrError.append(err.what());
+    }
+    catch (...)
+    {
+        initScrError.append("Got an exception!");
+    }
+    if (initScrError.length() > 0)
+    {
+        cout << initScrError;
+        while(1)
+        {
+            GameCommon::Sleep(100);
+        }
+    }
+}
+
 int main()
 {
-    GameCommon::HideCursor();
-    GameCommon::ClearScreen(100, 1, " ");
+    InitScreen();
     GameCommon::DrawBox(0, 0, MenuWidth, MenuHeight, true, true, "-", "|", " ");
     initDb();
     GameCommon::PrintToCoordinates(1, 2, true, MenuWidth, "%s", "Welcome! Input your initials then strike ENTER");

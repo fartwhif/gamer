@@ -38,6 +38,7 @@
 			<Add option="-lssl" />
 			<Add option="-lz" />
 			<Add option="-fpermissive" />
+			<Add option="-lncurses" />
 			<Add directory="/usr/include/mysql-cppconn-8/" />
 			<Add directory="/usr/include/openssl" />
 		</Compiler>
@@ -48,6 +49,7 @@
 			<Add library="/usr/lib64/libcrypto.so" />
 			<Add library="/usr/lib64/libssl.so" />
 			<Add library="/usr/lib64/libmysqlcppconn8-static.a" />
+			<Add library="/usr/lib64/libncurses.so" />
 		</Linker>
 		<Unit filename="BodySegment.cpp" />
 		<Unit filename="BodySegment.h" />
@@ -57,6 +59,7 @@
 		<Unit filename="GameCommon.cpp" />
 		<Unit filename="GameCommon.h" />
 		<Unit filename="main.cpp" />
+		<Unit filename="old.cpp" />
 		<Unit filename="wiggler.cpp" />
 		<Extensions>
 			<code_completion />

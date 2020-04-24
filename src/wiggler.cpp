@@ -285,7 +285,6 @@ void kaboom()
 
 int wiggle()
 {
-    GameCommon::HideCursor();
     draw_field();
     show_help();
     //game loop
