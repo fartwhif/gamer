@@ -58,12 +58,18 @@
 		<Unit filename="FoodParticle.h" />
 		<Unit filename="GameCommon.cpp" />
 		<Unit filename="GameCommon.h" />
+		<Unit filename="Singleton.cpp" />
+		<Unit filename="Singleton.h" />
+		<Unit filename="Windows.cpp" />
+		<Unit filename="Windows.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="old.cpp" />
 		<Unit filename="wiggler.cpp" />
+		<Unit filename="wiggler.h" />
 		<Extensions>
 			<code_completion />
 			<debugger />
+			<envvars />
 		</Extensions>
 	</Project>
 </CodeBlocks_project_file>

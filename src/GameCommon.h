@@ -12,9 +12,8 @@
 #include <netinet/in.h>
 #include <resolv.h>
 #include <ncurses.h>
-
-#include <ncurses.h>
 #include <unistd.h>
+#include "Singleton.h"
 
 
 #ifdef WINDOWS
@@ -34,16 +33,14 @@ class GameCommon
 {
 public:
     static int Sleep(long miliseconds);
-    static void PrintToCoordinates(int x, int y, const char *format, ...);
-    static int PrintToCoordinates(int x, int y, bool centered, int screenWidth, const char *format, ...);
+
     static void HideCursor();
     static void ShowCursor();
     static int GetLastInput();
-    static void ClearScreen(int width, int height, const char * ch);
-    static void DrawBoxOutline(int xOrigin, int yOrigin, int width, int height, const char * xCh, const char * yCh);
-    static void DrawBox(int xOrigin, int yOrigin, int width, int height, bool outline, bool fill, const char * chTopBot, const char * chLefRig, const char * chFill);
+    static void DrawBoxOutline(const char* menu, int xOrigin, int yOrigin, int width, int height, const char * xCh, const char * yCh);
     static bool GetDatabaseSession(Session **session, Schema **db, std::string *error);
     static void GetHighScores(const char* game);
+    static void NextString(char* buff, const int len);
 protected:
 
 private:

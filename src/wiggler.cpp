@@ -5,6 +5,7 @@
 #include "BodySegment.h"
 #include "FoodParticle.h"
 #include "GameCommon.h"
+#include "wiggler.h"
 
 
 bool sound = false;
@@ -12,8 +13,8 @@ bool drawFood = false;
 bool moarFood = false;
 bool boom = false; //game over animation is in progress
 bool in_play = false; //whether or not the game is active
-int field_width = 50; //width of the terminal
-int field_height = 25; //height of the terminal
+int maxWidth = 50; //width of the terminal
+int maxHeight = 25; //height of the terminal
 int length = 10; //number of snake segments
 int key = -1; //keyboard key
 int prevkey = -1; //keyboard key
@@ -31,29 +32,19 @@ std::string charFood = "X";
 std::string charFieldTopBottom = "-";
 std::string charFieldLeftRight = "|";
 
+
+std::string winName = "wiggler";
+
+
+
+
 void draw_field()
 {
-    GameCommon::ClearScreen(field_width + 1, field_height + 1, charClear.c_str());
-    //draw top
-    for (int i = 0; i < field_width + 1; i++)
-    {
-        GameCommon::PrintToCoordinates(i, 0, charFieldTopBottom.c_str());
-    }
-    //draw bottom
-    for (int i = 0; i < field_width + 1; i++)
-    {
-        GameCommon::PrintToCoordinates(i, field_height + 1, charFieldTopBottom.c_str());
-    }
-    //draw left side
-    for (int i = 0; i < field_height + 2; i++)
-    {
-        GameCommon::PrintToCoordinates(0, i, charFieldLeftRight.c_str());
-    }
-    //draw right side
-    for (int i = 0; i < field_height + 2; i++)
-    {
-        GameCommon::PrintToCoordinates(field_width + 1, i, charFieldLeftRight.c_str());
-    }
+    Singleton::windows()->WinDimensions(winName.c_str(), maxWidth, maxHeight);
+    Singleton::windows()->WinClear(winName.c_str());
+    refresh();
+    Singleton::windows()->DrawBorder(winName.c_str());
+    refresh();
 }
 void set_direction()
 {
@@ -116,8 +107,8 @@ void moar_food()
     int y = 0;
     while(true)
     {
-        x = (rand() % field_width) + 1;
-        y = (rand() % (field_height -3)) + 1;
+        x = (rand() % maxWidth) + 1;
+        y = (rand() % (maxHeight -3)) + 1;
 
 //        bool terminal_offset_check = true;
 //
@@ -171,7 +162,7 @@ void one_move()
 
     if (dir == Direction::Right)
     {
-        if (head->X == field_width)
+        if (head->X + 2 == maxWidth)
         {
             //struck the right wall
             game_over();
@@ -210,7 +201,7 @@ void one_move()
     }
     if (dir == Direction::Down)
     {
-        if (head->Y + 1 == field_height - 2)
+        if (head->Y + 1 == maxHeight - 2)
         {
             //struck the bottom wall
             game_over();
@@ -255,52 +246,59 @@ void one_frame()
     if (wiggler_head != head)
     {
         //move head
-        GameCommon::PrintToCoordinates(head->X, head->Y, "%s", charHead.c_str());
+        Singleton::windows()->PrintToCoordinates(winName.c_str(), head->X, head->Y, "%s", charHead.c_str());
         wiggler_head = head;
     }
     if (wiggler_tail != tail)
     {
         //move tail
-        GameCommon::PrintToCoordinates(tail->X, tail->Y, "%s", charClear.c_str());
+        Singleton::windows()->PrintToCoordinates(winName.c_str(), tail->X, tail->Y, "%s", charClear.c_str());
         wiggler_tail = tail;
     }
     if (drawFood)
     {
-        GameCommon::PrintToCoordinates(food->X, food->Y, "%s", charFood.c_str());
+        Singleton::windows()->PrintToCoordinates(winName.c_str(), food->X, food->Y, "%s", charFood.c_str());
         drawFood = false;
     }
 }
 void show_help()
 {
-    GameCommon::PrintToCoordinates(1, 1, "%s", "SNAKE!  Eat the food particles ( X ) to grow!");
-    GameCommon::PrintToCoordinates(1, 2, "%s", "F5:       Enable/Disable sound");
-    GameCommon::PrintToCoordinates(1, 3, "%s", "Spacebar: Start Game");
+    Singleton::windows()->PrintToCoordinates(winName.c_str(), 1, 1, "%s", "SNAKE!  Eat the food particles ( X ) to grow!");
+    Singleton::windows()->PrintToCoordinates(winName.c_str(), 1, 2, "%s", "F5:       Enable/Disable sound");
+    Singleton::windows()->PrintToCoordinates(winName.c_str(), 1, 3, "%s", "Spacebar: Start Game");
 }
 void kaboom()
 {
-    GameCommon::PrintToCoordinates(1, field_height / 2, "%s", "GAME OVER!   Press SPACEBAR for a new snake.");
+    Singleton::windows()->PrintToCoordinates(winName.c_str(), 1, maxHeight / 2, "%s", "GAME OVER!   Press SPACEBAR for a new snake.");
     show_help();
     boom = false;
 }
 
-int wiggle()
+Wiggler::Wiggler(const char *_win)       // Constructor
+{
+    winName = std::string(_win);
+};
+
+void Wiggler::wiggle()
 {
     draw_field();
     show_help();
-    //game loop
+    refresh();
+//game loop
     while(true)
     {
         //input
-        int maybeKey = -1;
-        maybeKey = GameCommon::GetLastInput();
-        if (maybeKey > -1)
-            key = maybeKey;
+//        int maybeKey = -1;
+//        maybeKey = Singleton::windows()->GetLastInput(winName.c_str());
+//        if (maybeKey > -1)
+//            key = maybeKey;
+        key = Singleton::windows()->GetLastInput(winName.c_str());
 
         //process
         GameCommon::Sleep(speed);
 //        GameCommon::Sleep(1);
 //        moar_food();
-//        GameCommon::PrintToCoordinates(food->X, food->Y, "%s", charFood.c_str());
+//        GameCommon::PrintToCoordinates(winName.c_str(), food->X, food->Y, "%s", charFood.c_str());
 //        continue;
         if (in_play)
         {
@@ -308,7 +306,8 @@ int wiggle()
             one_move();
             //output
             one_frame();
-            key = -1;
+
+            refresh();
         }
         else if (boom)
         {
@@ -322,12 +321,10 @@ int wiggle()
         else if (key == F5)
         {
             sound = !sound;
-            GameCommon::PrintToCoordinates(1, field_height + 1, "%s%i", "Sound: ", sound);
-            //cout << sound;
+            Singleton::windows()->PrintToCoordinates(winName.c_str(), 1, maxHeight + 1, "%s%i", "Sound: ", sound);
             key = -1;
         }
     }
-    return 0;
 }
 
 

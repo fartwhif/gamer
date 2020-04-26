@@ -27,6 +27,21 @@ extern "C"
         }
         return true;
     }
+    void GameCommon::NextString(char* buffer, const int len)
+    {
+        ///https://stackoverflow.com/a/440240/6620171
+        static const char alphanum[] =
+            "0123456789"
+            "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+            "abcdefghijklmnopqrstuvwxyz";
+
+        for (int i = 0; i < len; ++i)
+        {
+            buffer[i] = alphanum[rand() % (sizeof(alphanum) - 1)];
+        }
+
+        buffer[len] = 0;
+    }
     void GameCommon::GetHighScores(const char* game)
     {
         std::string finalError = "";
@@ -89,56 +104,11 @@ extern "C"
         }
         return nanosleep(&req, &rem);
     }
-    void GameCommon::DrawBox(int xOrigin, int yOrigin, int width, int height, bool outline, bool fill, const char * chTopBot, const char * chLefRig, const char * chFill)
-    {
-        if (outline)
-        {
-            //draw top
-            for (int i = xOrigin; i < width + 1; i++)
-            {
-                GameCommon::PrintToCoordinates(i, 0, chTopBot);
-            }
-            //draw bottom
-            for (int i = xOrigin; i < width + 1; i++)
-            {
-                GameCommon::PrintToCoordinates(i, height + 1, chTopBot);
-            }
-            //draw left side
-            for (int i = yOrigin; i < height + 2; i++)
-            {
-                GameCommon::PrintToCoordinates(0, i, chLefRig);
-            }
-            //draw right side
-            for (int i = yOrigin; i < height + 2; i++)
-            {
-                GameCommon::PrintToCoordinates(width + 1, i, chLefRig);
-            }
-        }
-        if (fill)
-        {
-            for (int x = xOrigin + 1; x < width + xOrigin + 1; x++)
-            {
-                for (int y = yOrigin + 1; y < height + yOrigin - 2; y++)
-                {
-                    GameCommon::PrintToCoordinates(x, y, chFill);
-                }
-            }
-        }
-    }
-    void GameCommon::ClearScreen(int width, int height, const char * ch)
-    {
-        for (int x = 0; x < width; x++)
-        {
-            for (int y = 0; y < height; y++)
-            {
-                GameCommon::PrintToCoordinates(x, y, ch);
-            }
-        }
-    }
+
 
 #ifdef WINDOWS
 
-    void GameCommon::PrintToCoordinates(int x, int y, const char *format, ...)
+    void GameCommon::PrintToCoordinates(menu, int x, int y, const char *format, ...)
     {
         va_list args;
         va_start(args, format);
@@ -180,51 +150,8 @@ extern "C"
 
 #else
 
-    int GameCommon::GetLastInput(void)
-    {
-        int ch = getch();
 
-        if (ch != ERR) {
-            ungetch(ch);
-            return ch;
-        } else {
-            return -1;
-        }
-    }
-    int GameCommon::PrintToCoordinates(int x, int y, bool centered, int screenWidth, const char *format, ...)
-    {
 
-        char buffer[256];
-        va_list args;
-        va_start (args, format);
-        vsprintf (buffer,format, args);
-        std::string p = buffer;
-        va_end (args);
-        int sideSpace = 0;
-        if (centered)
-        {
-            sideSpace = screenWidth - p.length() + 1;
-            sideSpace /= 2;
-        }
-        GameCommon::PrintToCoordinates(sideSpace + x, y, "%s", p.c_str());
-        return sideSpace;
-    }
-//https://stackoverflow.com/a/1670910/6620171
-    void GameCommon::PrintToCoordinates(int x, int y, const char *format, ...)
-    {
-        //linux topleft origin is 1,0
-        x = x + 1;
-        y = y + 1;
-        va_list args;
-        va_start(args, format);
-        char buffer[256];
-        vsprintf (buffer,format, args);
-        //std::string p = buffer;
-        mvaddstr(y, x, buffer);
-        vprintf(format, args);
-        va_end(args);
-        fflush(stdout);
-    }
 
 #endif
 }
