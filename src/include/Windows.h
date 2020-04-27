@@ -20,7 +20,6 @@ public:
     WINDOW* Set(const char* name, WINDOW* win);
     void PrintToCoordinates(const char* win, int x, int y, const char *format, ...);
     int PrintToCoordinates(const char* win, int x, int y, bool centered, int screenWidth, const char *format, ...);
-    void DrawBox(const char* win, int xOrigin, int yOrigin, int width, int height, bool outline, bool fill, const char * chTopBot, const char * chLefRig, const char * chFill);
     void TermInit();
     void TermAdjust();
     void TermDimensions(int &h, int &w);
@@ -29,6 +28,7 @@ public:
     void WinClear(const char* win);
     int GetLastInput(const char* win);
     void DrawBorder(const char* _win);
+    void WinRefresh(const char* _win);
 protected:
 
 private:

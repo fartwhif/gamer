@@ -13,6 +13,7 @@
 				<Option compiler="gcc" />
 				<Compiler>
 					<Add option="-g" />
+					<Add directory="include" />
 				</Compiler>
 			</Target>
 			<Target title="Release">
@@ -20,6 +21,9 @@
 				<Option object_output="obj/Release/" />
 				<Option type="1" />
 				<Option compiler="gcc" />
+				<Compiler>
+					<Add directory="include" />
+				</Compiler>
 				<Linker>
 					<Add option="-O3" />
 					<Add option="-s" />
@@ -62,8 +66,10 @@
 		<Unit filename="Singleton.h" />
 		<Unit filename="Windows.cpp" />
 		<Unit filename="Windows.h" />
+		<Unit filename="include/kbhit.h" />
 		<Unit filename="main.cpp" />
 		<Unit filename="old.cpp" />
+		<Unit filename="src/kbhit.cpp" />
 		<Unit filename="wiggler.cpp" />
 		<Unit filename="wiggler.h" />
 		<Extensions>

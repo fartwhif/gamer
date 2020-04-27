@@ -36,7 +36,6 @@ public:
 
     static void HideCursor();
     static void ShowCursor();
-    static int GetLastInput();
     static void DrawBoxOutline(const char* menu, int xOrigin, int yOrigin, int width, int height, const char * xCh, const char * yCh);
     static bool GetDatabaseSession(Session **session, Schema **db, std::string *error);
     static void GetHighScores(const char* game);

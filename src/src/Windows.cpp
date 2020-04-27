@@ -1,10 +1,12 @@
 #include <iostream>
+#include <queue>
 #include <map>
 #include <string>
 #include <iterator>
 #include <ncurses.h>
 #include "Windows.h"
 #include "GameCommon.h"
+#include "kbhit2.h"
 
 #define y0 0
 #define x0 0
@@ -14,6 +16,10 @@ std::map<std::string, WINDOW*>::iterator myWindowIterator;
 int TermMaxWidth, TermMaxHeight;
 int TermActualWidth, TermActualHeight;
 
+void Windows::WinRefresh(const char* _win){
+    wrefresh(Singleton::windows()->Get(_win));
+}
+
 void Windows::WinDimensions(const char* _win, int &h, int &w)
 {
     WINDOW* win = Windows::Get(_win);
@@ -22,17 +28,71 @@ void Windows::WinDimensions(const char* _win, int &h, int &w)
 
 int Windows::GetLastInput(const char* win)
 {
-    int ch = wgetch(Windows::Get(win));
-
-    if (ch != ERR)
+    int kbhit = 0;
+    struct timeval tv;
+    fd_set read_fd;
+    /* Do not wait at all, not even a microsecond */
+    tv.tv_sec=0;
+    tv.tv_usec=0;
+    /* Must be done first to initialize read_fd */
+    FD_ZERO(&read_fd);
+    /* Makes select() ask if input is ready:
+     * 0 is the file descriptor for stdin    */
+    FD_SET(0,&read_fd);
+    /* The first parameter is the number of the
+     * largest file descriptor to check + 1. */
+    if(select(1, &read_fd,NULL, /*No writes*/NULL, /*No exceptions*/&tv) == -1)
     {
-        ungetch(ch);
-        return ch;
+        kbhit = -1;  /* An error occured */
     }
     else
     {
+        /*  read_fd now holds a bit map of files that are
+         * readable. We test the entry for the standard
+         * input (file 0). */
+
+        if(FD_ISSET(0,&read_fd))
+            /* Character pending on stdin */
+            kbhit = 1;
+        else
+            /* no characters were pending */
+            kbhit = 0;
+    }
+    if (kbhit == 0)
+    {
         return -1;
     }
+    std::deque<int> pressedKeys;
+    int c;
+    while ((c = getch()) != ERR)
+        pressedKeys.push_front(c);
+    if (pressedKeys.empty())
+    {
+        return -1;
+    }
+    else
+    {
+        std::deque<int>:: iterator it;
+        for (it = pressedKeys.begin(); it != pressedKeys.end(); ++it)
+            c = *it;
+        pressedKeys.clear();
+        return c;
+    }
+//
+//    int ch2 = -1;
+//    while(true)
+//    {
+//        int ch = wgetch(Windows::Get(win));
+//        if (ch == ERR)
+//        {
+//            //ungetch(ch);
+//            return ch2;
+//        }
+//        else
+//        {
+//            ch2 = ch;
+//        }
+//    }
 }
 
 void Windows::TermDimensions(int &h, int &w)
@@ -58,6 +118,7 @@ void Windows::NewWin(const char* win, int &h, int &w)
 {
     GameCommon::NextString(win, 10);
     WINDOW* _win = newwin(TermActualHeight, TermActualWidth, y0, x0);
+    leaveok(_win, true);
     Windows::Set(win, _win);
 }
 
@@ -67,12 +128,13 @@ void Windows::TermInit()
     try
     {
         initscr();
-        cbreak();
+        clear();
         noecho();
+        cbreak();
         keypad(stdscr, TRUE);
         nodelay(stdscr, TRUE);
+        curs_set(0);
         TermAdjust();
-        clear();
     }
     catch (const runtime_error& err)
     {
@@ -148,45 +210,19 @@ void Windows::PrintToCoordinates(const char* _win, int x, int y, const char *for
     WINDOW* win = Windows::Get(_win);
     mvwaddnstr(win, y, x, buffer, p);
     va_end(args);
+
+    wredrawln(win, y, 1);
+
+    //int wredrawln(WINDOW *win, int beg_line, int num_lines);
+
+    //Singleton::windows()->WinRefresh(winName.c_str());
+
 }
 void Windows::DrawBorder(const char* _win)
 {
     WINDOW* win = Windows::Get(_win);
     wborder(win,0,0,0,0,0,0,0,0);
 }
-void Windows::DrawBox(const char* menu, int xOrigin, int yOrigin, int width, int height, bool outline, bool fill, const char * chTopBot, const char * chLefRig, const char * chFill)
-{
-    if (outline)
-    {
-        //draw top
-        for (int i = xOrigin; i < width + 1; i++)
-        {
-            this->PrintToCoordinates(menu, i, 0, chTopBot);
-        }
-        //draw bottom
-        for (int i = xOrigin; i < width + 1; i++)
-        {
-            this->PrintToCoordinates(menu, i, height + 1, chTopBot);
-        }
-        //draw left side
-        for (int i = yOrigin; i < height + 2; i++)
-        {
-            this->PrintToCoordinates(menu, 0, i, chLefRig);
-        }
-        //draw right side
-        for (int i = yOrigin; i < height + 2; i++)
-        {
-            this->PrintToCoordinates(menu, width + 1, i, chLefRig);
-        }
-    }
-    if (fill)
-    {
-        for (int x = xOrigin + 1; x < width + xOrigin + 1; x++)
-        {
-            for (int y = yOrigin + 1; y < height + yOrigin - 2; y++)
-            {
-                this->PrintToCoordinates(menu, x, y, chFill);
-            }
-        }
-    }
-}
+
+
+

@@ -41,10 +41,7 @@ std::string winName = "wiggler";
 void draw_field()
 {
     Singleton::windows()->WinDimensions(winName.c_str(), maxWidth, maxHeight);
-    Singleton::windows()->WinClear(winName.c_str());
-    refresh();
     Singleton::windows()->DrawBorder(winName.c_str());
-    refresh();
 }
 void set_direction()
 {
@@ -85,7 +82,13 @@ void new_game()
     wiggler->append(&wiggler, 1, 1);
     wiggler_head = wiggler;
     wiggler_tail = wiggler;
+
+    WINDOW* win = Singleton::windows()->Get(winName.c_str());
+    wclear(win);
     draw_field();
+    //wrefresh(win);
+    //redrawwin(win);
+
     dir = Direction::Right;
     growth_remaining = 4;
     food_nutrition = 4;
@@ -281,19 +284,22 @@ Wiggler::Wiggler(const char *_win)       // Constructor
 
 void Wiggler::wiggle()
 {
+    WINDOW* win = Singleton::windows()->Get(winName.c_str());
     draw_field();
     show_help();
-    refresh();
-//game loop
+    wrefresh(win);
+    redrawwin(win);
+    //game loop
     while(true)
     {
+        wrefresh(win);
         //input
-//        int maybeKey = -1;
-//        maybeKey = Singleton::windows()->GetLastInput(winName.c_str());
-//        if (maybeKey > -1)
-//            key = maybeKey;
-        key = Singleton::windows()->GetLastInput(winName.c_str());
-
+        int maybeKey = -1;
+        maybeKey = Singleton::windows()->GetLastInput(winName.c_str());
+        if (maybeKey > -1 && prevkey != maybeKey){
+            prevkey = key;
+            key = maybeKey;
+        }
         //process
         GameCommon::Sleep(speed);
 //        GameCommon::Sleep(1);
@@ -306,8 +312,6 @@ void Wiggler::wiggle()
             one_move();
             //output
             one_frame();
-
-            refresh();
         }
         else if (boom)
         {
@@ -321,7 +325,7 @@ void Wiggler::wiggle()
         else if (key == F5)
         {
             sound = !sound;
-            Singleton::windows()->PrintToCoordinates(winName.c_str(), 1, maxHeight + 1, "%s%i", "Sound: ", sound);
+            Singleton::windows()->PrintToCoordinates(winName.c_str(), 1, maxHeight - 1, "%s%i", "Sound: ", sound);
             key = -1;
         }
     }
