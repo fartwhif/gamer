@@ -55,23 +55,21 @@
 			<Add library="/usr/lib64/libmysqlcppconn8-static.a" />
 			<Add library="/usr/lib64/libncurses.so" />
 		</Linker>
-		<Unit filename="BodySegment.cpp" />
-		<Unit filename="BodySegment.h" />
-		<Unit filename="Defines.cpp" />
-		<Unit filename="FoodParticle.cpp" />
-		<Unit filename="FoodParticle.h" />
-		<Unit filename="GameCommon.cpp" />
-		<Unit filename="GameCommon.h" />
-		<Unit filename="Singleton.cpp" />
-		<Unit filename="Singleton.h" />
-		<Unit filename="Windows.cpp" />
-		<Unit filename="Windows.h" />
-		<Unit filename="include/kbhit.h" />
-		<Unit filename="main.cpp" />
-		<Unit filename="old.cpp" />
-		<Unit filename="src/kbhit.cpp" />
-		<Unit filename="wiggler.cpp" />
-		<Unit filename="wiggler.h" />
+		<Unit filename="include/BodySegment.h" />
+		<Unit filename="include/FoodParticle.h" />
+		<Unit filename="include/GameCommon.h" />
+		<Unit filename="include/Singleton.h" />
+		<Unit filename="include/Windows.h" />
+		<Unit filename="include/wiggler.h" />
+		<Unit filename="src/BodySegment.cpp" />
+		<Unit filename="src/Defines.cpp" />
+		<Unit filename="src/FoodParticle.cpp" />
+		<Unit filename="src/GameCommon.cpp" />
+		<Unit filename="src/Singleton.cpp" />
+		<Unit filename="src/Windows.cpp" />
+		<Unit filename="src/main.cpp" />
+		<Unit filename="src/old.cpp" />
+		<Unit filename="src/wiggler.cpp" />
 		<Extensions>
 			<code_completion />
 			<debugger />

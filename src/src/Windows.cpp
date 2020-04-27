@@ -6,7 +6,6 @@
 #include <ncurses.h>
 #include "Windows.h"
 #include "GameCommon.h"
-#include "kbhit2.h"
 
 #define y0 0
 #define x0 0
